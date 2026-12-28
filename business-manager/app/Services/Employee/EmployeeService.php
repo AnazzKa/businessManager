@@ -92,10 +92,21 @@ class EmployeeService
 
         $advanceOutstanding = $totalAdvances - $approvedExpenses - $cashReturned;
 
-        $wagesEarned = EmployeeSalaryRecord::where('employee_id', $employee->id)
-            ->sum('net_amount');
+        // Calculate wages earned from attendance records + employee rate
+        $wagesEarned = $this->calculateWagesFromAttendance($employee);
 
         $salaryBalance = $wagesEarned - $totalSalaryPaid;
+
+        // Attendance stats
+        $presentDays = \App\Models\EmployeeAttendance::where('employee_id', $employee->id)
+            ->where('attendance_status', 'present')
+            ->count();
+        $halfDays = \App\Models\EmployeeAttendance::where('employee_id', $employee->id)
+            ->where('attendance_status', 'half_day')
+            ->count();
+        $totalDaysWorked = $presentDays + ($halfDays * 0.5);
+        $totalOvertimeHours = (float) \App\Models\EmployeeAttendance::where('employee_id', $employee->id)
+            ->sum('overtime_hours');
 
         return [
             'total_advances' => $totalAdvances,
@@ -105,7 +116,29 @@ class EmployeeService
             'total_salary_paid' => $totalSalaryPaid,
             'wages_earned' => $wagesEarned,
             'salary_balance' => $salaryBalance,
+            'total_days_worked' => $totalDaysWorked,
+            'total_overtime_hours' => $totalOvertimeHours,
         ];
+    }
+
+    protected function calculateWagesFromAttendance(Employee $employee): int
+    {
+        $presentDays = \App\Models\EmployeeAttendance::where('employee_id', $employee->id)
+            ->where('attendance_status', 'present')
+            ->count();
+
+        $halfDays = \App\Models\EmployeeAttendance::where('employee_id', $employee->id)
+            ->where('attendance_status', 'half_day')
+            ->count();
+
+        $daysWorked = $presentDays + ($halfDays * 0.5);
+
+        return match ($employee->salary_type) {
+            'daily' => (int) round($daysWorked * $employee->daily_rate),
+            'weekly' => (int) round(($daysWorked / 7) * $employee->weekly_rate),
+            'monthly' => (int) round(($daysWorked / 30) * $employee->monthly_salary),
+            default => 0,
+        };
     }
 
     public function getAdvances(Employee $employee, array $filters): LengthAwarePaginator
