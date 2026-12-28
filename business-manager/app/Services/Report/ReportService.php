@@ -2,6 +2,7 @@
 
 namespace App\Services\Report;
 
+use App\Models\Account;
 use App\Models\Customer;
 use App\Models\CustomerPayment;
 use App\Models\Employee;
@@ -12,42 +13,161 @@ use App\Models\Expense;
 use App\Models\Project;
 use App\Models\Supplier;
 use App\Models\Transaction;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
 class ReportService
 {
     public function getDashboard(): array
     {
-        $userId = auth()->id();
+        $today = Carbon::today()->toDateString();
+        $weekStart = Carbon::now()->startOfWeek()->toDateString();
+        $monthStart = Carbon::now()->startOfMonth()->toDateString();
 
-        $activeProjects = Project::where('status', 'in_progress')->count();
-        $totalCustomers = Customer::count();
+        // --- Account Balances ---
+        $accounts = Account::where('is_active', true)->get();
+        $cashInHand = $accounts->where('account_type', 'cash')->sum('current_balance');
+        $bankUpiBalance = $accounts->whereIn('account_type', ['bank', 'upi'])->sum('current_balance');
+        $totalLiquidBalance = $cashInHand + $bankUpiBalance;
+
+        // --- Counts ---
         $totalEmployees = Employee::where('status', 'active')->count();
+        $totalCustomers = Customer::count();
+        $onSiteEmployees = Employee::where('status', 'active')
+            ->whereHas('projectEmployees', fn ($q) => $q->whereNull('end_date'))
+            ->count();
 
-        $totalIncome = CustomerPayment::where('status', 'confirmed')->sum('amount');
+        // --- Collections (confirmed payments) ---
+        $totalCollections = CustomerPayment::where('status', 'confirmed')->sum('amount');
+        $receiptCount = CustomerPayment::where('status', 'confirmed')->count();
+        $collectionToday = CustomerPayment::where('status', 'confirmed')
+            ->where('payment_date', $today)->sum('amount');
+        $collectionThisWeek = CustomerPayment::where('status', 'confirmed')
+            ->whereBetween('payment_date', [$weekStart, $today])->sum('amount');
+        $collectionThisMonth = CustomerPayment::where('status', 'confirmed')
+            ->whereBetween('payment_date', [$monthStart, $today])->sum('amount');
+
+        // --- Expenses ---
         $totalExpenses = Expense::where('status', 'active')->sum('amount');
+        $expenseToday = Expense::where('status', 'active')
+            ->where('expense_date', $today)->sum('amount');
+        $expenseThisMonth = Expense::where('status', 'active')
+            ->whereBetween('expense_date', [$monthStart, $today])->sum('amount');
 
-        $recentPayments = CustomerPayment::with('customer:id,name', 'project:id,project_name')
-            ->where('status', 'confirmed')
-            ->orderByDesc('payment_date')
-            ->limit(5)
-            ->get();
+        // --- Customer Outstanding ---
+        $customerOutstanding = 0;
+        $activeProjectModels = Project::where('status', 'in_progress')->with('customer:id,name')->get();
+        foreach ($activeProjectModels as $project) {
+            $contractAmount = $project->contract_amount;
+            $additional = $project->tasks()
+                ->where('is_additional_work', true)
+                ->where('customer_approved', true)
+                ->sum('total_amount');
+            $received = $project->payments()->where('status', 'confirmed')->sum('amount');
+            $customerOutstanding += ($contractAmount + $additional) - $received;
+        }
 
-        $recentExpenses = Expense::with('project:id,project_name')
-            ->where('status', 'active')
-            ->orderByDesc('expense_date')
-            ->limit(5)
-            ->get();
+        // --- Employee Advances Outstanding ---
+        $employeeAdvancesOutstanding = 0;
+        $activeEmployees = Employee::where('status', 'active')->get();
+        foreach ($activeEmployees as $employee) {
+            $given = $employee->advances()->where('status', 'active')->sum('amount');
+            $approved = $employee->expenses()->where('approval_status', 'approved')->sum('amount');
+            $returned = Transaction::where('employee_id', $employee->id)
+                ->where('transaction_type', 'advance')
+                ->where('direction', 'in')
+                ->where('status', 'active')
+                ->sum('amount');
+            $employeeAdvancesOutstanding += $given - $approved - $returned;
+        }
+
+        // --- Salary Payable / Pending Settlements ---
+        $pendingSettlements = Employee::where('status', 'active')
+            ->whereDoesntHave('settlements', fn ($q) => $q->where('status', 'completed')
+                ->where('settlement_date', '>=', $monthStart))
+            ->count();
+        $salaryPayable = $pendingSettlements * 0; // placeholder — real value needs wage config
+
+        // --- Estimated Profit ---
+        $estimatedProfit = $totalCollections - $totalExpenses;
+
+        // --- Active Projects (as array for cards) ---
+        $activeProjectsArray = $activeProjectModels->map(function (Project $project) {
+            $contractAmount = $project->contract_amount;
+            $additional = $project->tasks()
+                ->where('is_additional_work', true)
+                ->where('customer_approved', true)
+                ->sum('total_amount');
+            $totalValue = $contractAmount + $additional;
+            $received = $project->payments()->where('status', 'confirmed')->sum('amount');
+            $pending = $totalValue - $received;
+            $completedTasks = $project->tasks()->where('status', 'completed')->count();
+            $totalTasks = $project->tasks()->count();
+            $progress = $totalTasks > 0 ? round(($completedTasks / $totalTasks) * 100) : 0;
+
+            return [
+                'id' => $project->id,
+                'project_name' => $project->project_name,
+                'customer_name' => $project->customer?->name,
+                'work_type' => $project->work_type ?? 'General',
+                'status' => $project->status,
+                'progress_percentage' => $progress,
+                'contract_amount' => $contractAmount,
+                'total_received' => $received,
+                'total_pending' => $pending,
+            ];
+        })->values();
+
+        // --- Recent Transactions ---
+        $recentTransactions = Transaction::where('status', 'active')
+            ->orderByDesc('transaction_date')
+            ->orderByDesc('created_at')
+            ->limit(10)
+            ->get()
+            ->map(function (Transaction $txn) {
+                $relatedEntity = '';
+                if ($txn->customer_id) {
+                    $relatedEntity = Customer::find($txn->customer_id)?->name ?? '';
+                } elseif ($txn->employee_id) {
+                    $relatedEntity = Employee::find($txn->employee_id)?->name ?? '';
+                } elseif ($txn->supplier_id) {
+                    $relatedEntity = Supplier::find($txn->supplier_id)?->supplier_name ?? '';
+                }
+
+                return [
+                    'id' => $txn->id,
+                    'direction' => $txn->direction,
+                    'amount' => $txn->amount,
+                    'description' => $txn->description ?? $txn->transaction_type,
+                    'transaction_date' => $txn->transaction_date,
+                    'payment_method' => $txn->transaction_type,
+                    'related_entity' => $relatedEntity,
+                ];
+            });
 
         return [
-            'active_projects' => $activeProjects,
-            'total_customers' => $totalCustomers,
-            'total_employees' => $totalEmployees,
-            'total_income' => $totalIncome,
+            'total_liquid_balance' => $totalLiquidBalance,
+            'cash_in_hand' => $cashInHand,
+            'bank_upi_balance' => $bankUpiBalance,
+            'total_collections' => $totalCollections,
             'total_expenses' => $totalExpenses,
-            'net_profit' => $totalIncome - $totalExpenses,
-            'recent_payments' => $recentPayments,
-            'recent_expenses' => $recentExpenses,
+            'receipt_count' => $receiptCount,
+            'customer_outstanding' => $customerOutstanding,
+            'employee_advances_outstanding' => $employeeAdvancesOutstanding,
+            'salary_payable' => $salaryPayable,
+            'pending_settlements' => $pendingSettlements,
+            'estimated_profit' => $estimatedProfit,
+            'collection_today' => $collectionToday,
+            'collection_this_week' => $collectionThisWeek,
+            'collection_this_month' => $collectionThisMonth,
+            'expense_today' => $expenseToday,
+            'expense_this_month' => $expenseThisMonth,
+            'total_employees' => $totalEmployees,
+            'total_customers' => $totalCustomers,
+            'on_site_employees' => $onSiteEmployees,
+            'active_projects_count' => $activeProjectModels->count(),
+            'active_projects' => $activeProjectsArray,
+            'recent_transactions' => $recentTransactions,
         ];
     }
 
