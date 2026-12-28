@@ -27,7 +27,7 @@ return new class extends Migration
 
             $table->foreign('employee_id')->references('id')->on('employees')->cascadeOnDelete();
             $table->foreign('project_id')->references('id')->on('projects')->nullOnDelete();
-            $table->index(['employee_id', 'period_start', 'period_end']);
+            $table->index(['employee_id', 'period_start', 'period_end'], 'emp_salary_employee_period_index');
         });
     }
 
