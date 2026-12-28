@@ -160,7 +160,7 @@ class ProjectService
     {
         return CustomerPayment::withoutGlobalScopes()
             ->where('project_id', $project->id)
-            ->where('user_id', auth()->id())
+            ->where('user_id', request()->user()->id)
             ->orderBy('payment_date', 'desc')
             ->paginate($perPage);
     }
@@ -169,7 +169,7 @@ class ProjectService
     {
         return Expense::withoutGlobalScopes()
             ->where('project_id', $project->id)
-            ->where('user_id', auth()->id())
+            ->where('user_id', request()->user()->id)
             ->orderBy('expense_date', 'desc')
             ->paginate($perPage);
     }
@@ -178,7 +178,7 @@ class ProjectService
     {
         return ProjectTask::withoutGlobalScopes()
             ->where('project_id', $project->id)
-            ->where('user_id', auth()->id())
+            ->where('user_id', request()->user()->id)
             ->with('assignedEmployee:id,name')
             ->orderBy('created_at', 'desc')
             ->paginate($perPage);
@@ -188,7 +188,7 @@ class ProjectService
     {
         return ProjectEmployee::withoutGlobalScopes()
             ->where('project_id', $project->id)
-            ->where('user_id', auth()->id())
+            ->where('user_id', request()->user()->id)
             ->with('employee:id,name,mobile,role')
             ->get();
     }

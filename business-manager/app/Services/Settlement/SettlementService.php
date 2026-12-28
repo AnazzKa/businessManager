@@ -93,7 +93,7 @@ class SettlementService
             ]);
 
             AuditLog::create([
-                'user_id' => auth()->id(),
+                'user_id' => request()->user()->id,
                 'table_name' => 'employee_settlements',
                 'record_id' => $settlement->id,
                 'action' => 'create',
@@ -169,7 +169,7 @@ class SettlementService
             $settlement->update(['status' => 'completed']);
 
             AuditLog::create([
-                'user_id' => auth()->id(),
+                'user_id' => request()->user()->id,
                 'table_name' => 'employee_settlements',
                 'record_id' => $settlement->id,
                 'action' => 'approve',
@@ -232,7 +232,7 @@ class SettlementService
             $settlement->update(['status' => 'reversed']);
 
             AuditLog::create([
-                'user_id' => auth()->id(),
+                'user_id' => request()->user()->id,
                 'table_name' => 'employee_settlements',
                 'record_id' => $settlement->id,
                 'action' => 'reverse',

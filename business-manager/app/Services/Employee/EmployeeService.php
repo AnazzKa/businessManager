@@ -191,7 +191,7 @@ class EmployeeService
     protected function generateEmployeeCode(): string
     {
         $lastEmployee = Employee::withoutGlobalScopes()
-            ->where('user_id', auth()->id())
+            ->where('user_id', request()->user()->id)
             ->where('employee_code', 'like', 'EMP-%')
             ->orderByDesc('employee_code')
             ->first();

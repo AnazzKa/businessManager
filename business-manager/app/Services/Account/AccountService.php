@@ -60,7 +60,7 @@ class AccountService
             $inTxnNumber = $this->generateTransactionNumber();
 
             $outTxn = Transaction::create([
-                'user_id' => auth()->id(),
+                'user_id' => request()->user()->id,
                 'transaction_number' => $outTxnNumber,
                 'transaction_date' => $transferDate,
                 'transaction_type' => 'transfer',
@@ -72,7 +72,7 @@ class AccountService
             ]);
 
             $inTxn = Transaction::create([
-                'user_id' => auth()->id(),
+                'user_id' => request()->user()->id,
                 'transaction_number' => $inTxnNumber,
                 'transaction_date' => $transferDate,
                 'transaction_type' => 'transfer',
@@ -94,7 +94,7 @@ class AccountService
             $toAccount->increment('current_balance', $amount);
 
             AuditLog::create([
-                'user_id' => auth()->id(),
+                'user_id' => request()->user()->id,
                 'table_name' => 'transactions',
                 'record_id' => $outTxn->id,
                 'action' => 'create',

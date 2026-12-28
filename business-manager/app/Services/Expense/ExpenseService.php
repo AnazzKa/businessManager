@@ -56,7 +56,7 @@ class ExpenseService
     public function create(array $data): Expense
     {
         return DB::transaction(function () use ($data) {
-            $userId = auth()->id();
+            $userId = request()->user()->id;
 
             $expense = Expense::create([
                 'user_id' => $userId,
@@ -133,7 +133,7 @@ class ExpenseService
         }
 
         return DB::transaction(function () use ($expense) {
-            $userId = auth()->id();
+            $userId = request()->user()->id;
 
             $expense->update(['status' => 'reversed']);
 
@@ -177,7 +177,7 @@ class ExpenseService
 
     public function getCategories(): array
     {
-        return Expense::where('user_id', auth()->id())
+        return Expense::where('user_id', request()->user()->id)
             ->distinct()
             ->pluck('category')
             ->sort()
@@ -210,7 +210,7 @@ class ExpenseService
         $yearMonth = now()->format('Ym');
         $pattern = "TXN-{$yearMonth}-";
 
-        $last = Transaction::where('user_id', auth()->id())
+        $last = Transaction::where('user_id', request()->user()->id)
             ->where('transaction_number', 'like', "{$pattern}%")
             ->orderByRaw("CAST(SUBSTRING(transaction_number, ?) AS UNSIGNED) DESC", [strlen($pattern) + 1])
             ->value('transaction_number');

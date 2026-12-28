@@ -21,7 +21,7 @@ class DashboardService
 
     public function getDashboard(): array
     {
-        $userId = auth()->id();
+        $userId = request()->user()->id;
 
         $activeProjects = (int) Project::where('status', 'in_progress')->count();
         $completedProjects = (int) Project::where('status', 'completed')->count();

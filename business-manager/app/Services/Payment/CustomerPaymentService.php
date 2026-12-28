@@ -50,7 +50,7 @@ class CustomerPaymentService
     public function create(array $data): CustomerPayment
     {
         return DB::transaction(function () use ($data) {
-            $userId = auth()->id();
+            $userId = request()->user()->id;
 
             $paymentNumber = $this->generateNumber('PAY', 'payment_number');
             $receiptNumber = $this->generateNumber('RCP', 'receipt_number');
@@ -120,7 +120,7 @@ class CustomerPaymentService
         }
 
         return DB::transaction(function () use ($payment) {
-            $userId = auth()->id();
+            $userId = request()->user()->id;
 
             $payment->update(['status' => 'reversed']);
 
@@ -236,7 +236,7 @@ class CustomerPaymentService
         $yearMonth = now()->format('Ym');
         $pattern = "{$prefix}-{$yearMonth}-";
 
-        $last = CustomerPayment::where('user_id', auth()->id())
+        $last = CustomerPayment::where('user_id', request()->user()->id)
             ->where($column, 'like', "{$pattern}%")
             ->orderByRaw("CAST(SUBSTRING({$column}, ?) AS UNSIGNED) DESC", [strlen($pattern) + 1])
             ->value($column);
@@ -256,7 +256,7 @@ class CustomerPaymentService
         $yearMonth = now()->format('Ym');
         $pattern = "TXN-{$yearMonth}-";
 
-        $last = Transaction::where('user_id', auth()->id())
+        $last = Transaction::where('user_id', request()->user()->id)
             ->where('transaction_number', 'like', "{$pattern}%")
             ->orderByRaw("CAST(SUBSTRING(transaction_number, ?) AS UNSIGNED) DESC", [strlen($pattern) + 1])
             ->value('transaction_number');

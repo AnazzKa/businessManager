@@ -5,7 +5,6 @@ namespace App\Traits;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Facades\Auth;
 
 trait BelongsToUser
 {
@@ -13,17 +12,17 @@ trait BelongsToUser
     {
         static::creating(function ($model) {
             if (empty($model->user_id)) {
-                $userId = Auth::guard('sanctum')->id() ?? Auth::id();
-                if ($userId) {
-                    $model->user_id = $userId;
+                $user = request()->user();
+                if ($user) {
+                    $model->user_id = $user->id;
                 }
             }
         });
 
         static::addGlobalScope('owner', function (Builder $builder) {
-            $userId = Auth::guard('sanctum')->id() ?? Auth::id();
-            if ($userId) {
-                $builder->where($builder->getModel()->getTable() . '.user_id', $userId);
+            $user = request()->user();
+            if ($user) {
+                $builder->where($builder->getModel()->getTable() . '.user_id', $user->id);
             }
         });
     }

@@ -150,7 +150,7 @@ class EmployeeAdvanceService
     {
         $prefix = 'ADV-' . now()->format('Ym') . '-';
         $lastAdvance = EmployeeAdvance::withoutGlobalScopes()
-            ->where('user_id', auth()->id())
+            ->where('user_id', request()->user()->id)
             ->where('advance_number', 'like', $prefix . '%')
             ->orderByDesc('advance_number')
             ->first();

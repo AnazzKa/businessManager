@@ -33,7 +33,7 @@ class SupplierService
     public function create(array $data): Supplier
     {
         return Supplier::create([
-            'user_id' => auth()->id(),
+            'user_id' => request()->user()->id,
             'supplier_name' => $data['supplier_name'],
             'mobile' => $data['mobile'] ?? null,
             'address' => $data['address'] ?? null,

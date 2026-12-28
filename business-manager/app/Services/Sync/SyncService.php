@@ -60,7 +60,7 @@ class SyncService
 
     public function registerDevice(array $data): SyncDevice
     {
-        $userId = auth()->id();
+        $userId = request()->user()->id;
 
         return SyncDevice::updateOrCreate(
             [
@@ -78,7 +78,7 @@ class SyncService
 
     public function push(string $deviceUuid, array $changes): array
     {
-        $userId = auth()->id();
+        $userId = request()->user()->id;
         $accepted = [];
         $rejected = [];
         $conflicts = [];
@@ -231,7 +231,7 @@ class SyncService
         }
 
         // Update device last sync time
-        SyncDevice::where('user_id', auth()->id())
+        SyncDevice::where('user_id', request()->user()->id)
             ->where('device_uuid', $deviceUuid)
             ->update(['last_sync_at' => now()]);
 
@@ -244,7 +244,7 @@ class SyncService
 
     public function pull(string $deviceUuid, ?string $cursor): array
     {
-        $userId = auth()->id();
+        $userId = request()->user()->id;
         $perPage = 100;
 
         $cursorTime = $cursor ? \Carbon\Carbon::parse($cursor) : null;
@@ -304,7 +304,7 @@ class SyncService
 
     public function bootstrap(): array
     {
-        $userId = auth()->id();
+        $userId = request()->user()->id;
         $data = [];
 
         $bootstrapOrder = [
@@ -347,7 +347,7 @@ class SyncService
 
     public function getStatus(string $deviceUuid): array
     {
-        $userId = auth()->id();
+        $userId = request()->user()->id;
 
         $device = SyncDevice::where('user_id', $userId)
             ->where('device_uuid', $deviceUuid)

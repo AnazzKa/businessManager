@@ -83,7 +83,7 @@ class ContractService
         return ProjectContract::withoutGlobalScopes()
             ->where('project_id', $contract->project_id)
             ->where('contract_number', $contract->contract_number)
-            ->where('user_id', auth()->id())
+            ->where('user_id', request()->user()->id)
             ->orderBy('version_number', 'desc')
             ->get();
     }

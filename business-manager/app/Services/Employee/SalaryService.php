@@ -121,7 +121,7 @@ class SalaryService
             $record->update(['status' => 'paid']);
 
             AuditLog::create([
-                'user_id' => auth()->id(),
+                'user_id' => request()->user()->id,
                 'table_name' => 'employee_salary_records',
                 'record_id' => $record->id,
                 'action' => 'update',

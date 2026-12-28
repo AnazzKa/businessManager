@@ -13,7 +13,7 @@ class TransactionHelper
     {
         $prefix = 'TXN-' . now()->format('Ym') . '-';
 
-        $lastNumber = Transaction::where('user_id', auth()->id())
+        $lastNumber = Transaction::where('user_id', request()->user()->id)
             ->where('transaction_number', 'like', $prefix . '%')
             ->orderByDesc('transaction_number')
             ->value('transaction_number');
@@ -31,7 +31,7 @@ class TransactionHelper
     public function createTransaction(array $data): Transaction
     {
         $data['id'] = $data['id'] ?? (string) Str::uuid();
-        $data['user_id'] = $data['user_id'] ?? auth()->id();
+        $data['user_id'] = $data['user_id'] ?? request()->user()->id;
         $data['transaction_number'] = $data['transaction_number'] ?? $this->generateTransactionNumber();
         $data['transaction_date'] = $data['transaction_date'] ?? now()->toDateString();
         $data['status'] = $data['status'] ?? 'active';
@@ -83,7 +83,7 @@ class TransactionHelper
     ): void {
         AuditLog::create([
             'id' => (string) Str::uuid(),
-            'user_id' => auth()->id(),
+            'user_id' => request()->user()->id,
             'device_uuid' => request()->header('X-Device-UUID'),
             'table_name' => $tableName,
             'record_id' => $recordId,
