@@ -26,6 +26,8 @@ class ProjectResource extends JsonResource
             'status' => $this->status,
             'progress_percentage' => $this->progress_percentage,
             'notes' => $this->notes,
+            'customer_name' => $this->customer?->name ?? null,
+            'building_name' => $this->building?->building_name ?? null,
             'customer' => new CustomerResource($this->whenLoaded('customer')),
             'building' => new BuildingResource($this->whenLoaded('building')),
             'tasks_count' => $this->whenCounted('tasks'),

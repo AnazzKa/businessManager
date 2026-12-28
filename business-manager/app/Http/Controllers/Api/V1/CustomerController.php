@@ -31,6 +31,10 @@ class CustomerController extends BaseController
 
     public function store(StoreCustomerRequest $request): JsonResponse
     {
+        if (!$request->user()) {
+            return $this->error('Authentication failed: no user found. Make sure you send Bearer token in Authorization header.', 401);
+        }
+
         $data = array_merge($request->validated(), ['user_id' => $request->user()->id]);
         $customer = $this->customerService->create($data);
 
