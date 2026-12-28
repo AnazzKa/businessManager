@@ -10,8 +10,24 @@ use Illuminate\Support\Str;
 
 class AccountService
 {
+    public function ensureDefaultAccounts(): void
+    {
+        if (Account::count() === 0) {
+            $defaults = [
+                ['account_name' => 'Cash in Hand', 'account_type' => 'cash', 'opening_balance' => 0, 'current_balance' => 0, 'is_active' => true],
+                ['account_name' => 'Bank Account', 'account_type' => 'bank', 'opening_balance' => 0, 'current_balance' => 0, 'is_active' => true],
+                ['account_name' => 'UPI', 'account_type' => 'upi', 'opening_balance' => 0, 'current_balance' => 0, 'is_active' => true],
+            ];
+            foreach ($defaults as $acct) {
+                Account::create($acct);
+            }
+        }
+    }
+
     public function list(array $filters): \Illuminate\Contracts\Pagination\LengthAwarePaginator
     {
+        $this->ensureDefaultAccounts();
+
         $query = Account::query();
 
         if (!empty($filters['account_type'])) {
