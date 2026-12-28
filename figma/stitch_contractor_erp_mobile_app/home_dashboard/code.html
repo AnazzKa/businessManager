@@ -1,0 +1,618 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Dashboard — Business Manager</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#0E7A4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#065F46',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#006398',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCE5FF',
+        'light-on-secondary-container': '#003351',
+        'light-tertiary': '#B56100',
+        'light-on-tertiary': '#060606',
+        'light-tertiary-container': '#FFDCC3',
+        'light-on-tertiary-container': '#4D2600',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#93CCFF',
+        'dark-on-secondary': '#003351',
+        'dark-secondary-container': '#004B73',
+        'dark-on-secondary-container': '#CCE5FF',
+        'dark-tertiary': '#FFB77D',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#8D4B00',
+        'dark-on-tertiary-container': '#FFDCC3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-light-primary flex items-center justify-center text-light-on-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+        </div>
+        <div>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Good Morning • 28-12-2026</p>
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Kaveri Electricals &amp; Plumbing</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs">
+        <span data-component-id="badge-status-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+          <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Synced</span>
+        </span>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications (3 unread)" class="relative inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">notifications</span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-light-error text-light-on-error tabular-nums">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">3</span>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="px-page-margin pt-gutter-lg flex flex-col gap-section">
+
+      <!-- Timeframe Filter Chips -->
+      <section aria-label="Dashboard timeframe">
+        <div id="timeframe-filters" class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs">
+          <button type="button" onclick="selectTimeframe(this)" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md whitespace-nowrap">
+            <span data-design-text-token="label-md">Today</span>
+          </button>
+          <button type="button" onclick="selectTimeframe(this)" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md whitespace-nowrap">
+            <span data-design-text-token="label-md">This Week</span>
+          </button>
+          <button type="button" onclick="selectTimeframe(this)" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md whitespace-nowrap">
+            <span data-design-text-token="label-md">This Month</span>
+          </button>
+          <button type="button" onclick="selectTimeframe(this)" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md whitespace-nowrap">
+            <span data-design-text-token="label-md">This Year</span>
+          </button>
+          <button type="button" onclick="selectTimeframe(this)" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md whitespace-nowrap">
+            <span data-design-text-token="label-md">Custom</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Colourful Net Cash & Bank Hero Card -->
+      <section aria-label="Cash and bank summary" class="rounded-lg bg-light-primary text-light-on-primary p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary/80">Total Liquid Balance</span>
+            <p data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-light-on-primary tabular-nums">₹3,90,600</p>
+          </div>
+          <div class="w-11 h-11 rounded-full bg-light-primary-container flex items-center justify-center text-light-on-primary">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">account_balance_wallet</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-md pt-gutter-sm border-t border-light-on-primary/20">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary/80 block">Cash in Hand</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary tabular-nums">₹48,250</span>
+          </div>
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary/80 block">Bank + UPI Balance</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary tabular-nums">₹3,42,350</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Financial Overview (6 Operational KPI Cards) -->
+      <section aria-label="Financial summary" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">Financial Overview</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">INR (₹)</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <!-- 1. Total Customer Collections -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Collections</span>
+              <span class="w-7 h-7 rounded-full bg-success-container text-on-success-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">trending_up</span>
+              </span>
+            </div>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-success tabular-nums">₹6,85,000</p>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">18 receipts</span>
+          </article>
+
+          <!-- 2. Total Business Expenses -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Expenses</span>
+              <span class="w-7 h-7 rounded-full bg-light-error-container text-light-on-error-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">receipt_long</span>
+              </span>
+            </div>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-error tabular-nums">₹2,94,400</p>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Materials &amp; labour</span>
+          </article>
+
+          <!-- 3. Customer Outstanding -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Cust. Pending</span>
+              <span class="w-7 h-7 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+              </span>
+            </div>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-warning tabular-nums">₹2,15,000</p>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">4 active projects</span>
+          </article>
+
+          <!-- 4. Employee Advance Outstanding -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Staff Advances</span>
+              <span class="w-7 h-7 rounded-full bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">payments</span>
+              </span>
+            </div>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-warning tabular-nums">₹14,500</p>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Unsettled cash</span>
+          </article>
+
+          <!-- 5. Employee Salary Payable -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Salary Payable</span>
+              <span class="w-7 h-7 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">groups</span>
+              </span>
+            </div>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-error tabular-nums">₹36,000</p>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">3 pending payouts</span>
+          </article>
+
+          <!-- 6. Estimated Project Profit -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Est. Profit</span>
+              <span class="w-7 h-7 rounded-full bg-success-container text-on-success-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">savings</span>
+              </span>
+            </div>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-success tabular-nums">₹3,90,600</p>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Before final bills</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- Collection & Expense Summary -->
+      <section aria-label="Collection and expense summary" class="grid grid-cols-1 gap-gutter-md">
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Collection Summary</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Money In</span>
+          </div>
+          <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-xs border-t border-light-surface-container">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Today</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-success tabular-nums">₹25,000</span>
+            </div>
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">This Week</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-success tabular-nums">₹1,15,000</span>
+            </div>
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">This Month</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-success tabular-nums">₹3,42,500</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Expense Summary</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-error">Money Out</span>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs border-t border-light-surface-container">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Today&#39;s Expenses</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-error tabular-nums">₹8,450</span>
+            </div>
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">This Month&#39;s Expenses</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-error tabular-nums">₹1,64,200</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Quick Actions -->
+      <section aria-label="Quick actions" class="flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">Quick Actions</h2>
+        <div class="grid grid-cols-5 gap-gutter-sm">
+          <button type="button" onclick="openQuickSheet()" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md py-gutter-md px-gutter-xs flex flex-col items-center gap-gutter-xs hover:border-light-primary">
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">add_home_work</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface text-center">Project</span>
+          </button>
+          <button type="button" onclick="openQuickSheet()" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md py-gutter-md px-gutter-xs flex flex-col items-center gap-gutter-xs hover:border-light-primary">
+            <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface text-center">Receive</span>
+          </button>
+          <button type="button" onclick="openQuickSheet()" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md py-gutter-md px-gutter-xs flex flex-col items-center gap-gutter-xs hover:border-light-primary">
+            <span class="material-symbols-outlined text-[20px] text-warning" aria-hidden="true">account_balance_wallet</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface text-center">Give Cash</span>
+          </button>
+          <button type="button" onclick="openQuickSheet()" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md py-gutter-md px-gutter-xs flex flex-col items-center gap-gutter-xs hover:border-light-primary">
+            <span class="material-symbols-outlined text-[20px] text-light-error" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface text-center">Expense</span>
+          </button>
+          <button type="button" onclick="openQuickSheet()" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md py-gutter-md px-gutter-xs flex flex-col items-center gap-gutter-xs hover:border-light-primary">
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface text-center">Staff</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Active Projects -->
+      <section aria-label="Active projects" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">Active Projects</h2>
+          <a href="#projects" data-design-text-token="label-md" class="font-label text-label-md text-light-primary hover:underline">View All (4)</a>
+        </div>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Malabar Heights Tower B</h3>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Varghese Joseph • Electrical + Plumbing</p>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Ongoing</span>
+          </header>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Work Progress</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">65%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+              <div class="h-full w-[65%] rounded-full bg-light-primary"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-xs border-t border-light-surface-container">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Contract</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">₹4,50,000</span>
+            </div>
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Received</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-success tabular-nums">₹3,00,000</span>
+            </div>
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Pending</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-warning tabular-nums">₹1,50,000</span>
+            </div>
+          </div>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Greenfield Villa Wiring</h3>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Rajesh Menon • Karaar</p>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Payment Due</span>
+          </header>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Work Progress</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">80%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+              <div class="h-full w-[80%] rounded-full bg-light-primary"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-xs border-t border-light-surface-container">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Contract</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">₹2,40,000</span>
+            </div>
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Received</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-success tabular-nums">₹1,75,000</span>
+            </div>
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Pending</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-warning tabular-nums">₹65,000</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Employee Summary -->
+      <section aria-label="Employee summary" class="flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">Employee Summary</h2>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm grid grid-cols-2 gap-gutter-md">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Total Employees</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">9</span>
+          </div>
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Currently On-Site</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-success tabular-nums">7</span>
+          </div>
+          <div class="pt-gutter-sm border-t border-light-surface-container">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Advances Outstanding</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-warning tabular-nums">₹14,500</span>
+          </div>
+          <div class="pt-gutter-sm border-t border-light-surface-container">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Pending Settlements</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-error tabular-nums">3 Staff</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Transactions -->
+      <section aria-label="Recent transactions" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">Recent Transactions</h2>
+          <a href="#cashbook" data-design-text-token="label-md" class="font-label text-label-md text-light-primary hover:underline">Cashbook</a>
+        </div>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md divide-y divide-light-surface-container shadow-sm">
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-9 h-9 rounded-full bg-success-container text-on-success-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_downward</span>
+              </div>
+              <div>
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Installment #3 • Malabar Heights</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">28-12-2026 • UPI • Varghese Joseph</p>
+              </div>
+            </div>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-success tabular-nums whitespace-nowrap">+₹25,000</span>
+          </div>
+
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-9 h-9 rounded-full bg-light-error-container text-light-on-error-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_upward</span>
+              </div>
+              <div>
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Finolex Conduit &amp; MCBs</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">28-12-2026 • Cash • Greenfield Villa</p>
+              </div>
+            </div>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-error tabular-nums whitespace-nowrap">-₹8,450</span>
+          </div>
+
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-9 h-9 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance_wallet</span>
+              </div>
+              <div>
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Material Advance • Arun Kumar</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">27-12-2026 • Cash • Malabar Heights</p>
+              </div>
+            </div>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-error tabular-nums whitespace-nowrap">-₹3,000</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Persistent 5-Tab Bottom Navigation + Global Quick Action -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-gutter-xs flex items-center justify-around">
+      <a href="#home" aria-current="page" class="flex flex-col items-center gap-0.5 py-gutter-xs px-gutter-sm text-light-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="#projects" class="flex flex-col items-center gap-0.5 py-gutter-xs px-gutter-sm text-light-on-surface-variant hover:text-light-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">engineering</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Projects</span>
+      </a>
+      <a href="#employees" class="flex flex-col items-center gap-0.5 py-gutter-xs px-gutter-sm text-light-on-surface-variant hover:text-light-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">groups</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Employees</span>
+      </a>
+      <a href="#accounts" class="flex flex-col items-center gap-0.5 py-gutter-xs px-gutter-sm text-light-on-surface-variant hover:text-light-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">account_balance</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Accounts</span>
+      </a>
+      <a href="#reports" class="flex flex-col items-center gap-0.5 py-gutter-xs px-gutter-sm text-light-on-surface-variant hover:text-light-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bar_chart</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Reports</span>
+      </a>
+    </nav>
+
+    <!-- Global Quick Action Floating Button -->
+    <button type="button" onclick="openQuickSheet()" aria-label="Open quick actions" class="fixed bottom-20 right-[max(16px,calc(50%-179px))] z-30 w-12 h-12 rounded-full bg-light-primary text-light-on-primary shadow-md flex items-center justify-center hover:bg-light-primary-container transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add</span>
+    </button>
+
+    <!-- Quick Action Bottom Sheet -->
+    <div id="quick-sheet" hidden class="fixed inset-0 z-40 max-w-[390px] mx-auto bg-light-on-surface/40 flex items-end">
+      <div class="w-full bg-light-surface-container-lowest rounded-t-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Quick Action</h2>
+          <button type="button" onclick="closeQuickSheet()" aria-label="Close quick actions" class="p-gutter-xs text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-1 gap-gutter-sm">
+          <button type="button" onclick="closeQuickSheet()" class="w-full text-left px-gutter-md py-gutter-md rounded bg-light-surface-container-low flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">add_home_work</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">New Project</span>
+          </button>
+          <button type="button" onclick="closeQuickSheet()" class="w-full text-left px-gutter-md py-gutter-md rounded bg-light-surface-container-low flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Receive Payment</span>
+          </button>
+          <button type="button" onclick="closeQuickSheet()" class="w-full text-left px-gutter-md py-gutter-md rounded bg-light-surface-container-low flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-warning" aria-hidden="true">account_balance_wallet</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Give Employee Cash</span>
+          </button>
+          <button type="button" onclick="closeQuickSheet()" class="w-full text-left px-gutter-md py-gutter-md rounded bg-light-surface-container-low flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-light-error" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Add Expense</span>
+          </button>
+          <button type="button" onclick="closeQuickSheet()" class="w-full text-left px-gutter-md py-gutter-md rounded bg-light-surface-container-low flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">add_task</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Add Task</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function selectTimeframe(btn) {
+      const buttons = document.querySelectorAll('#timeframe-filters button');
+      buttons.forEach(b => {
+        b.className = 'px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md whitespace-nowrap';
+      });
+      btn.className = 'px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md whitespace-nowrap';
+    }
+
+    function openQuickSheet() {
+      document.getElementById('quick-sheet').hidden = false;
+    }
+
+    function closeQuickSheet() {
+      document.getElementById('quick-sheet').hidden = true;
+    }
+  </script>
+
+
+</body></html>

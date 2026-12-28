@@ -1,0 +1,362 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Details — Business Manager</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#0E7A4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#065F46',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#006398',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCE5FF',
+        'light-on-secondary-container': '#003351',
+        'light-tertiary': '#B56100',
+        'light-on-tertiary': '#060606',
+        'light-tertiary-container': '#FFDCC3',
+        'light-on-tertiary-container': '#4D2600',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#93CCFF',
+        'dark-on-secondary': '#003351',
+        'dark-secondary-container': '#004B73',
+        'dark-on-secondary-container': '#CCE5FF',
+        'dark-tertiary': '#FFB77D',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#8D4B00',
+        'dark-on-tertiary-container': '#FFDCC3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Detail Header -->
+    <header class="sticky top-0 z-20 bg-light-primary text-light-on-primary px-page-margin py-gutter-md flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../projects/ProjectsList.html" aria-label="Back to Projects" class="w-9 h-9 rounded-full bg-light-primary-container flex items-center justify-center text-light-on-primary">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </a>
+        <div>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-primary/80">PRJ-2026-014</span>
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary">Malabar Heights Tower B</h1>
+        </div>
+      </div>
+      <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Ongoing</span>
+    </header>
+
+    <!-- Horizontal 6-Tab Bar -->
+    <div id="detail-tabs" class="bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin flex items-center gap-gutter-md overflow-x-auto">
+      <button type="button" onclick="switchTab(this, &#39;overview&#39;)" class="py-gutter-md border-b-2 border-light-primary text-light-primary font-label text-label-md whitespace-nowrap">
+        <span data-design-text-token="label-md">Overview</span>
+      </button>
+      <button type="button" onclick="switchTab(this, &#39;tasks&#39;)" class="py-gutter-md border-b-2 border-transparent text-light-on-surface-variant font-label text-label-md whitespace-nowrap">
+        <span data-design-text-token="label-md">Work &amp; Tasks</span>
+      </button>
+      <button type="button" onclick="switchTab(this, &#39;payments&#39;)" class="py-gutter-md border-b-2 border-transparent text-light-on-surface-variant font-label text-label-md whitespace-nowrap">
+        <span data-design-text-token="label-md">Payments</span>
+      </button>
+      <button type="button" onclick="switchTab(this, &#39;employees&#39;)" class="py-gutter-md border-b-2 border-transparent text-light-on-surface-variant font-label text-label-md whitespace-nowrap">
+        <span data-design-text-token="label-md">Employees</span>
+      </button>
+      <button type="button" onclick="switchTab(this, &#39;expenses&#39;)" class="py-gutter-md border-b-2 border-transparent text-light-on-surface-variant font-label text-label-md whitespace-nowrap">
+        <span data-design-text-token="label-md">Expenses</span>
+      </button>
+      <button type="button" onclick="switchTab(this, &#39;documents&#39;)" class="py-gutter-md border-b-2 border-transparent text-light-on-surface-variant font-label text-label-md whitespace-nowrap">
+        <span data-design-text-token="label-md">Documents</span>
+      </button>
+    </div>
+
+    <main class="px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Tab: Overview -->
+      <section id="tab-overview" class="tab-panel flex flex-col gap-gutter-lg">
+        <!-- Financial Breakdown Card -->
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Financial Summary</h2>
+            <span class="px-gutter-sm py-gutter-xs rounded bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm" data-design-text-token="label-sm">Karaar + Extras</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div class="p-gutter-sm rounded bg-light-surface-container-low">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Contract Amount</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">₹4,00,000</span>
+            </div>
+            <div class="p-gutter-sm rounded bg-light-surface-container-low">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Approved Extras</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-secondary tabular-nums">₹50,000</span>
+            </div>
+            <div class="p-gutter-sm rounded bg-success-container">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container block">Total Received</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-success-container tabular-nums">₹3,00,000</span>
+            </div>
+            <div class="p-gutter-sm rounded bg-warning-container">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-warning-container block">Customer Pending</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-warning-container tabular-nums">₹1,50,000</span>
+            </div>
+          </div>
+
+          <div class="pt-gutter-sm border-t border-light-surface-container flex items-center justify-between">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Total Expenses: ₹1,82,000</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-success tabular-nums">Est. Profit: ₹2,68,000</span>
+            </div>
+            <button type="button" class="px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md">
+              <span data-design-text-token="label-md">Receive Payment</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Customer & Timeline -->
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Customer &amp; Timeline</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Varghese Joseph • +91 98470 11223</p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Start: 10-11-2026 • Expected: 15-02-2027</p>
+          <div class="pt-gutter-xs">
+            <div class="flex justify-between mb-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Overall Work Progress</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">65%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+              <div class="h-full w-[65%] rounded-full bg-light-primary"></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Tab: Work & Tasks -->
+      <section id="tab-tasks" hidden class="tab-panel flex flex-col gap-gutter-md">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex items-center justify-between">
+          <div>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">3-Phase DB &amp; Concealed Wiring</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Arun Kumar • Due 05-01-2027</p>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">In Progress</span>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex items-center justify-between">
+          <div>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Bathroom UPVC Piping (8 Points)</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Biju Mathew • Extra Work • ₹50,000</p>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Pending</span>
+        </div>
+      </section>
+
+      <!-- Tab: Payments -->
+      <section id="tab-payments" hidden class="tab-panel bg-light-surface-container-lowest border border-light-outline-variant rounded-md divide-y divide-light-surface-container">
+        <div class="p-gutter-md flex justify-between items-center">
+          <div>
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Installment #3 (UPI)</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">28-12-2026 • RCPT-1042</p>
+          </div>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-success tabular-nums">+₹1,00,000</span>
+        </div>
+        <div class="p-gutter-md flex justify-between items-center">
+          <div>
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Advance Payment (Bank)</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">10-11-2026 • RCPT-0988</p>
+          </div>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-success tabular-nums">+₹2,00,000</span>
+        </div>
+      </section>
+
+      <!-- Tab: Employees -->
+      <section id="tab-employees" hidden class="tab-panel flex flex-col gap-gutter-md">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex items-center justify-between">
+          <div>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Arun Kumar</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Senior Electrician • ₹1,200/day</p>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Assigned</span>
+        </div>
+      </section>
+
+      <!-- Tab: Expenses -->
+      <section id="tab-expenses" hidden class="tab-panel bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex justify-between items-center">
+        <div>
+          <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Finolex Cables &amp; Switches</p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">20-12-2026 • Malabar Traders</p>
+        </div>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-error tabular-nums">-₹92,000</span>
+      </section>
+
+      <!-- Tab: Documents -->
+      <section id="tab-documents" hidden class="tab-panel bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex justify-between items-center">
+        <div class="flex items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-[24px] text-light-primary">picture_as_pdf</span>
+          <div>
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Karaar_Malabar_TowerB_v1.pdf</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Approved • Synced to cloud</p>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-[20px] text-light-primary">download</span>
+      </section>
+    </main>
+
+    <!-- Bottom Nav Parity -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-gutter-xs flex items-center justify-around">
+      <a href="../home-dashboard/HomeDashboard.html" class="flex flex-col items-center gap-0.5 py-gutter-xs px-gutter-sm text-light-on-surface-variant hover:text-light-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../projects/ProjectsList.html" aria-current="page" class="flex flex-col items-center gap-0.5 py-gutter-xs px-gutter-sm text-light-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">engineering</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Projects</span>
+      </a>
+      <a href="#employees" class="flex flex-col items-center gap-0.5 py-gutter-xs px-gutter-sm text-light-on-surface-variant hover:text-light-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">groups</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Employees</span>
+      </a>
+      <a href="#accounts" class="flex flex-col items-center gap-0.5 py-gutter-xs px-gutter-sm text-light-on-surface-variant hover:text-light-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">account_balance</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Accounts</span>
+      </a>
+      <a href="#reports" class="flex flex-col items-center gap-0.5 py-gutter-xs px-gutter-sm text-light-on-surface-variant hover:text-light-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bar_chart</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Reports</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function switchTab(btn, tabId) {
+      document.querySelectorAll('#detail-tabs button').forEach(b => {
+        b.className = 'py-gutter-md border-b-2 border-transparent text-light-on-surface-variant font-label text-label-md whitespace-nowrap';
+      });
+      btn.className = 'py-gutter-md border-b-2 border-light-primary text-light-primary font-label text-label-md whitespace-nowrap';
+
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.hidden = (p.id !== 'tab-' + tabId);
+      });
+    }
+  </script>
+
+
+</body></html>
