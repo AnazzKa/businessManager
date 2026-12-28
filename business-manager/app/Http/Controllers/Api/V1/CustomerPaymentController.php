@@ -29,7 +29,8 @@ class CustomerPaymentController extends BaseController
 
     public function store(StorePaymentRequest $request): JsonResponse
     {
-        $payment = $this->paymentService->create($request->validated());
+        $data = array_merge($request->validated(), ['user_id' => $request->user()->id]);
+        $payment = $this->paymentService->create($data);
 
         return $this->success(
             new CustomerPaymentResource($payment),

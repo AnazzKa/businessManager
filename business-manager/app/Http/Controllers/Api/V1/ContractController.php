@@ -29,7 +29,8 @@ class ContractController extends BaseController
     public function store(StoreContractRequest $request): JsonResponse
     {
         try {
-            $contract = $this->contractService->create($request->validated());
+            $data = array_merge($request->validated(), ['user_id' => $request->user()->id]);
+            $contract = $this->contractService->create($data);
             return $this->success(
                 new ProjectContractResource($contract->load('project')),
                 'Contract created successfully',

@@ -30,7 +30,8 @@ class SalaryController extends BaseController
 
     public function calculate(CalculateSalaryRequest $request): JsonResponse
     {
-        $record = $this->salaryService->calculate($request->validated());
+        $data = array_merge($request->validated(), ['user_id' => $request->user()->id]);
+        $record = $this->salaryService->calculate($data);
 
         return $this->success(
             new EmployeeSalaryRecordResource($record->load('employee:id,name,employee_code')),
@@ -41,7 +42,8 @@ class SalaryController extends BaseController
 
     public function pay(PaySalaryRequest $request): JsonResponse
     {
-        $record = $this->salaryService->pay($request->validated());
+        $data = array_merge($request->validated(), ['user_id' => $request->user()->id]);
+        $record = $this->salaryService->pay($data);
 
         return $this->success(
             new EmployeeSalaryRecordResource($record),

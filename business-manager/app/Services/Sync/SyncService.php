@@ -60,7 +60,7 @@ class SyncService
 
     public function registerDevice(array $data): SyncDevice
     {
-        $userId = request()->user()->id;
+        $userId = $data['user_id'] ?? request()->user()->id;
 
         return SyncDevice::updateOrCreate(
             [

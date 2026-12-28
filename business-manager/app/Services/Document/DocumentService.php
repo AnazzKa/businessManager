@@ -11,7 +11,7 @@ class DocumentService
 {
     public function upload(array $data, UploadedFile $file): Document
     {
-        $userId = request()->user()->id;
+        $userId = $data['user_id'] ?? request()->user()->id;
         $year = now()->year;
         $month = now()->format('m');
 

@@ -34,7 +34,8 @@ class ProjectController extends BaseController
     public function store(StoreProjectRequest $request): JsonResponse
     {
         try {
-            $project = $this->projectService->create($request->validated());
+            $data = array_merge($request->validated(), ['user_id' => $request->user()->id]);
+            $project = $this->projectService->create($data);
             return $this->success(
                 new ProjectResource($project->load(['customer', 'building'])),
                 'Project created successfully',

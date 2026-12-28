@@ -55,7 +55,8 @@ class EmployeeAttendanceController extends BaseController
             return $this->error('Attendance already recorded for this employee on this date.', 422);
         }
 
-        $attendance = EmployeeAttendance::create($request->validated());
+        $data = array_merge($request->validated(), ['user_id' => $request->user()->id]);
+        $attendance = EmployeeAttendance::create($data);
 
         return $this->success(
             new EmployeeAttendanceResource($attendance->load(['employee', 'project'])),

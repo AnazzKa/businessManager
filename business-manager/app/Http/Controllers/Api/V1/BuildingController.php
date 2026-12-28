@@ -29,7 +29,8 @@ class BuildingController extends BaseController
 
     public function store(StoreBuildingRequest $request): JsonResponse
     {
-        $building = $this->buildingService->create($request->validated());
+        $data = array_merge($request->validated(), ['user_id' => $request->user()->id]);
+        $building = $this->buildingService->create($data);
 
         return $this->success(
             new BuildingResource($building),

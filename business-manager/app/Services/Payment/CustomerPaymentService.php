@@ -50,7 +50,7 @@ class CustomerPaymentService
     public function create(array $data): CustomerPayment
     {
         return DB::transaction(function () use ($data) {
-            $userId = request()->user()->id;
+            $userId = $data['user_id'] ?? request()->user()->id;
 
             $paymentNumber = $this->generateNumber('PAY', 'payment_number');
             $receiptNumber = $this->generateNumber('RCP', 'receipt_number');

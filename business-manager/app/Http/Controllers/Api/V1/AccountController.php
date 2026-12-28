@@ -30,7 +30,8 @@ class AccountController extends BaseController
 
     public function store(StoreAccountRequest $request): JsonResponse
     {
-        $account = $this->accountService->create($request->validated());
+        $data = array_merge($request->validated(), ['user_id' => $request->user()->id]);
+        $account = $this->accountService->create($data);
 
         return $this->success(
             new AccountResource($account),
@@ -63,7 +64,8 @@ class AccountController extends BaseController
     public function transfer(TransferRequest $request): JsonResponse
     {
         try {
-            $result = $this->accountService->transfer($request->validated());
+            $data = array_merge($request->validated(), ['user_id' => $request->user()->id]);
+            $result = $this->accountService->transfer($data);
 
             return $this->success([
                 'out_transaction' => new TransactionResource($result['out_transaction']),

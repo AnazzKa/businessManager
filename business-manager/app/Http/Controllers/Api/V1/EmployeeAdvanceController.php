@@ -28,7 +28,8 @@ class EmployeeAdvanceController extends BaseController
 
     public function store(StoreEmployeeAdvanceRequest $request): JsonResponse
     {
-        $advance = $this->advanceService->create($request->validated());
+        $data = array_merge($request->validated(), ['user_id' => $request->user()->id]);
+        $advance = $this->advanceService->create($data);
 
         return $this->success(
             new EmployeeAdvanceResource($advance->load('employee')),

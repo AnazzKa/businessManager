@@ -29,7 +29,8 @@ class SupplierController extends BaseController
 
     public function store(StoreSupplierRequest $request): JsonResponse
     {
-        $supplier = $this->supplierService->create($request->validated());
+        $data = array_merge($request->validated(), ['user_id' => $request->user()->id]);
+        $supplier = $this->supplierService->create($data);
 
         return $this->success(
             new SupplierResource($supplier),

@@ -30,7 +30,8 @@ class TaskController extends BaseController
     public function store(StoreTaskRequest $request): JsonResponse
     {
         try {
-            $task = $this->taskService->create($request->validated());
+            $data = array_merge($request->validated(), ['user_id' => $request->user()->id]);
+            $task = $this->taskService->create($data);
             return $this->success(
                 new ProjectTaskResource($task->load(['project', 'assignedEmployee'])),
                 'Task created successfully',

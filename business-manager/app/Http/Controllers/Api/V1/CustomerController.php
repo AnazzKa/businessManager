@@ -31,7 +31,8 @@ class CustomerController extends BaseController
 
     public function store(StoreCustomerRequest $request): JsonResponse
     {
-        $customer = $this->customerService->create($request->validated());
+        $data = array_merge($request->validated(), ['user_id' => $request->user()->id]);
+        $customer = $this->customerService->create($data);
 
         return $this->success(
             new CustomerResource($customer),

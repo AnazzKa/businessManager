@@ -29,7 +29,8 @@ class SettlementController extends BaseController
 
     public function store(StoreSettlementRequest $request): JsonResponse
     {
-        $settlement = $this->settlementService->create($request->validated());
+        $data = array_merge($request->validated(), ['user_id' => $request->user()->id]);
+        $settlement = $this->settlementService->create($data);
 
         return $this->success(
             new EmployeeSettlementResource($settlement),

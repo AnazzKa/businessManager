@@ -56,7 +56,7 @@ class ExpenseService
     public function create(array $data): Expense
     {
         return DB::transaction(function () use ($data) {
-            $userId = request()->user()->id;
+            $userId = $data['user_id'] ?? request()->user()->id;
 
             $expense = Expense::create([
                 'user_id' => $userId,

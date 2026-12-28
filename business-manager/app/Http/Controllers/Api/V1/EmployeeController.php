@@ -33,7 +33,8 @@ class EmployeeController extends BaseController
 
     public function store(StoreEmployeeRequest $request): JsonResponse
     {
-        $employee = $this->employeeService->create($request->validated());
+        $data = array_merge($request->validated(), ['user_id' => $request->user()->id]);
+        $employee = $this->employeeService->create($data);
 
         return $this->success(
             new EmployeeResource($employee),

@@ -16,7 +16,8 @@ class SyncController extends BaseController
 
     public function registerDevice(RegisterDeviceRequest $request): JsonResponse
     {
-        $device = $this->syncService->registerDevice($request->validated());
+        $data = array_merge($request->validated(), ['user_id' => $request->user()->id]);
+        $device = $this->syncService->registerDevice($data);
 
         return $this->success([
             'device_uuid' => $device->device_uuid,

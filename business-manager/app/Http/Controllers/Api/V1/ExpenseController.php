@@ -29,7 +29,8 @@ class ExpenseController extends BaseController
 
     public function store(StoreExpenseRequest $request): JsonResponse
     {
-        $expense = $this->expenseService->create($request->validated());
+        $data = array_merge($request->validated(), ['user_id' => $request->user()->id]);
+        $expense = $this->expenseService->create($data);
 
         return $this->success(
             new ExpenseResource($expense),

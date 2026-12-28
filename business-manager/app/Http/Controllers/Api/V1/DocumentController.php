@@ -17,8 +17,9 @@ class DocumentController extends BaseController
 
     public function upload(UploadDocumentRequest $request): JsonResponse
     {
+        $data = array_merge($request->validated(), ['user_id' => $request->user()->id]);
         $document = $this->documentService->upload(
-            $request->validated(),
+            $data,
             $request->file('file')
         );
 
