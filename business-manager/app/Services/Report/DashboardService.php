@@ -26,6 +26,18 @@ class DashboardService
     {
         $userId = request()->user()->id;
 
+        // Auto-create default accounts if user has none
+        if (Account::count() === 0) {
+            $defaults = [
+                ['account_name' => 'Cash in Hand', 'account_type' => 'cash', 'opening_balance' => 0, 'current_balance' => 0, 'is_active' => true],
+                ['account_name' => 'Bank Account', 'account_type' => 'bank', 'opening_balance' => 0, 'current_balance' => 0, 'is_active' => true],
+                ['account_name' => 'UPI', 'account_type' => 'upi', 'opening_balance' => 0, 'current_balance' => 0, 'is_active' => true],
+            ];
+            foreach ($defaults as $acct) {
+                Account::create($acct);
+            }
+        }
+
         // Account balances
         $accounts = Account::where('is_active', true)->get();
         $cashInHand = (int) $accounts->where('account_type', 'cash')->sum('current_balance');
