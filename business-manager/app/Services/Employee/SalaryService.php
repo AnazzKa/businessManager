@@ -96,6 +96,12 @@ class SalaryService
             $employee = Employee::findOrFail($record->employee_id);
 
             $accountId = $data['account_id'] ?? null;
+            if (empty($accountId)) {
+                $cashAccount = Account::where('account_type', 'cash')->first();
+                if ($cashAccount) {
+                    $accountId = $cashAccount->id;
+                }
+            }
             if ($accountId) {
                 $account = Account::findOrFail($accountId);
                 $account->decrement('current_balance', $record->net_amount);

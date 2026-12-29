@@ -138,7 +138,7 @@ class EmployeeAdvanceService
             ->sum('amount');
 
         $cashReturned = Transaction::where('employee_id', $employee->id)
-            ->where('transaction_type', 'advance')
+            ->whereIn('transaction_type', ['advance', 'receipt', 'cash_return'])
             ->where('direction', 'in')
             ->where('status', 'active')
             ->sum('amount');

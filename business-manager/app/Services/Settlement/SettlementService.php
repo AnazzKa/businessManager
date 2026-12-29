@@ -7,6 +7,7 @@ use App\Models\AuditLog;
 use App\Models\Employee;
 use App\Models\EmployeeAdvance;
 use App\Models\EmployeeExpense;
+use App\Models\EmployeeAttendance;
 use App\Models\EmployeeSalaryRecord;
 use App\Models\EmployeeSettlement;
 use App\Models\Transaction;
@@ -61,10 +62,7 @@ class SettlementService
             $cashReturned = $data['cash_returned'] ?? 0;
             $advanceBalance = $advanceGiven - $approvedExpenses - $cashReturned;
 
-            $wagesEarned = EmployeeSalaryRecord::where('employee_id', $employee->id)
-                ->where('period_start', '>=', $periodStart)
-                ->where('period_end', '<=', $periodEnd)
-                ->sum('net_amount');
+            $wagesEarned = $this->calculateWagesForPeriod($employee, $periodStart, $periodEnd);
 
             $salaryPaid = $data['salary_paid'] ?? 0;
             $salaryBalance = $wagesEarned - $salaryPaid;
@@ -119,6 +117,13 @@ class SettlementService
         return DB::transaction(function () use ($settlement, $data) {
             $employee = Employee::findOrFail($settlement->employee_id);
             $accountId = $data['account_id'] ?? null;
+
+            if (empty($accountId)) {
+                $cashAccount = Account::where('account_type', 'cash')->first();
+                if ($cashAccount) {
+                    $accountId = $cashAccount->id;
+                }
+            }
 
             if ($settlement->total_paid > 0) {
                 if ($accountId) {
@@ -262,5 +267,27 @@ class SettlementService
         }
 
         return $prefix . str_pad($nextSeq, 3, '0', STR_PAD_LEFT);
+    }
+
+    private function calculateWagesForPeriod(Employee $employee, string $periodStart, string $periodEnd): int
+    {
+        $presentDays = EmployeeAttendance::where('employee_id', $employee->id)
+            ->whereBetween('attendance_date', [$periodStart, $periodEnd])
+            ->where('attendance_status', 'present')
+            ->count();
+
+        $halfDays = EmployeeAttendance::where('employee_id', $employee->id)
+            ->whereBetween('attendance_date', [$periodStart, $periodEnd])
+            ->where('attendance_status', 'half_day')
+            ->count();
+
+        $daysWorked = $presentDays + ($halfDays * 0.5);
+
+        return match ($employee->salary_type) {
+            'daily' => (int) round($daysWorked * $employee->daily_rate),
+            'weekly' => (int) round(($daysWorked / 7) * $employee->weekly_rate),
+            'monthly' => (int) round(($daysWorked / 30) * $employee->monthly_salary),
+            default => 0,
+        };
     }
 }

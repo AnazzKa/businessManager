@@ -81,9 +81,9 @@ class EmployeeService
             ->sum('amount');
 
         $cashReturned = \App\Models\Transaction::where('employee_id', $employee->id)
-            ->where('transaction_type', 'advance')
             ->where('direction', 'in')
             ->where('status', 'active')
+            ->whereIn('transaction_type', ['advance', 'receipt', 'cash_return'])
             ->sum('amount');
 
         $totalSalaryPaid = EmployeeSalaryRecord::where('employee_id', $employee->id)
@@ -121,7 +121,7 @@ class EmployeeService
         ];
     }
 
-    protected function calculateWagesFromAttendance(Employee $employee): int
+    public function calculateWagesFromAttendance(Employee $employee): int
     {
         $presentDays = \App\Models\EmployeeAttendance::where('employee_id', $employee->id)
             ->where('attendance_status', 'present')

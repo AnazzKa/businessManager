@@ -12,6 +12,7 @@ use App\Models\EmployeeSettlement;
 use App\Models\Expense;
 use App\Models\Project;
 use App\Models\Supplier;
+use App\Models\EmployeeSalaryRecord;
 use App\Models\Transaction;
 use App\Services\Account\AccountService;
 use Carbon\Carbon;
@@ -77,24 +78,34 @@ class ReportService
 
         // --- Employee Advances Outstanding ---
         $employeeAdvancesOutstanding = 0;
+        $salaryPayable = 0;
         $activeEmployees = Employee::where('status', 'active')->get();
+        $employeeService = app(\App\Services\Employee\EmployeeService::class);
         foreach ($activeEmployees as $employee) {
             $given = $employee->advances()->where('status', 'active')->sum('amount');
             $approved = $employee->expenses()->where('approval_status', 'approved')->sum('amount');
             $returned = Transaction::where('employee_id', $employee->id)
-                ->where('transaction_type', 'advance')
                 ->where('direction', 'in')
                 ->where('status', 'active')
+                ->whereIn('transaction_type', ['advance', 'receipt', 'cash_return'])
                 ->sum('amount');
             $employeeAdvancesOutstanding += $given - $approved - $returned;
+
+            $wagesEarned = $employeeService->calculateWagesFromAttendance($employee);
+            $totalPaid = EmployeeSalaryRecord::where('employee_id', $employee->id)
+                ->where('status', 'paid')
+                ->sum('net_amount');
+            $balance = $wagesEarned - $totalPaid;
+            if ($balance > 0) {
+                $salaryPayable += $balance;
+            }
         }
 
-        // --- Salary Payable / Pending Settlements ---
+        // --- Pending Settlements count ---
         $pendingSettlements = Employee::where('status', 'active')
             ->whereDoesntHave('settlements', fn ($q) => $q->where('status', 'completed')
                 ->where('settlement_date', '>=', $monthStart))
             ->count();
-        $salaryPayable = $pendingSettlements * 0; // placeholder — real value needs wage config
 
         // --- Estimated Profit ---
         $estimatedProfit = $totalCollections - $totalExpenses;
@@ -122,7 +133,7 @@ class ReportService
                 'progress_percentage' => $progress,
                 'contract_amount' => $contractAmount,
                 'total_received' => $received,
-                'total_pending' => $pending,
+                'total_pending' => max(0, $pending),
             ];
         })->values();
 
@@ -424,7 +435,7 @@ class ReportService
             $approvedExpenses = $expenseQuery->sum('amount');
 
             $cashReturned = Transaction::where('employee_id', $employee->id)
-                ->where('transaction_type', 'advance')
+                ->whereIn('transaction_type', ['advance', 'receipt', 'cash_return'])
                 ->where('direction', 'in')
                 ->where('status', 'active')
                 ->sum('amount');
