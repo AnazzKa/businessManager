@@ -52,6 +52,13 @@ class CustomerPaymentService
         return DB::transaction(function () use ($data) {
             $userId = $data['user_id'] ?? request()->user()->id;
 
+            if (empty($data['account_id'])) {
+                $cashAccount = Account::where('account_type', 'cash')->first();
+                if ($cashAccount) {
+                    $data['account_id'] = $cashAccount->id;
+                }
+            }
+
             $paymentNumber = $this->generateNumber('PAY', 'payment_number');
             $receiptNumber = $this->generateNumber('RCP', 'receipt_number');
 

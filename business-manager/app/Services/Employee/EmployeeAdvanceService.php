@@ -47,6 +47,13 @@ class EmployeeAdvanceService
         return DB::transaction(function () use ($data) {
             $data['advance_number'] = $this->generateAdvanceNumber();
 
+            if (empty($data['account_id'])) {
+                $cashAccount = Account::where('account_type', 'cash')->first();
+                if ($cashAccount) {
+                    $data['account_id'] = $cashAccount->id;
+                }
+            }
+
             $transactionId = null;
 
             if (!empty($data['account_id'])) {

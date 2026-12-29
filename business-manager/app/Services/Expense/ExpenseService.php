@@ -58,6 +58,13 @@ class ExpenseService
         return DB::transaction(function () use ($data) {
             $userId = $data['user_id'] ?? request()->user()->id;
 
+            if (empty($data['account_id'])) {
+                $cashAccount = Account::where('account_type', 'cash')->first();
+                if ($cashAccount) {
+                    $data['account_id'] = $cashAccount->id;
+                }
+            }
+
             $expense = Expense::create([
                 'user_id' => $userId,
                 'project_id' => $data['project_id'] ?? null,

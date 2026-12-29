@@ -13,16 +13,24 @@ use App\Models\Expense;
 use App\Models\Project;
 use App\Models\Supplier;
 use App\Models\Transaction;
+use App\Services\Account\AccountService;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
 class ReportService
 {
+    public function __construct(
+        private AccountService $accountService
+    ) {
+    }
+
     public function getDashboard(): array
     {
         $today = Carbon::today()->toDateString();
         $weekStart = Carbon::now()->startOfWeek()->toDateString();
         $monthStart = Carbon::now()->startOfMonth()->toDateString();
+
+        $this->accountService->ensureDefaultAccounts();
 
         // --- Account Balances ---
         $accounts = Account::where('is_active', true)->get();
