@@ -6,6 +6,7 @@ use App\Models\Account;
 use App\Models\AuditLog;
 use App\Models\CustomerPayment;
 use App\Models\Expense;
+use App\Models\Project;
 use App\Models\Transaction;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -52,6 +53,8 @@ class AccountService
                 ->update(['account_id' => $cashAccount->id]);
         }
 
+        $this->linkOrphanedPaymentsToProjects();
+
         $accounts = Account::where('is_active', true)->get();
         foreach ($accounts as $account) {
             $totalIn = Transaction::where('account_id', $account->id)
@@ -68,6 +71,30 @@ class AccountService
 
             if ($account->current_balance !== $correctBalance) {
                 $account->update(['current_balance' => $correctBalance]);
+            }
+        }
+    }
+
+    private function linkOrphanedPaymentsToProjects(): void
+    {
+        $orphanedPayments = CustomerPayment::whereNull('project_id')
+            ->whereNotNull('customer_id')
+            ->get();
+
+        foreach ($orphanedPayments as $payment) {
+            $projects = Project::withoutGlobalScopes()
+                ->where('customer_id', $payment->customer_id)
+                ->where('user_id', $payment->user_id)
+                ->get();
+
+            if ($projects->count() === 1) {
+                $projectId = $projects->first()->id;
+                $payment->update(['project_id' => $projectId]);
+
+                Transaction::where('reference_type', 'customer_payment')
+                    ->where('reference_id', $payment->id)
+                    ->whereNull('project_id')
+                    ->update(['project_id' => $projectId]);
             }
         }
     }
