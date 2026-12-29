@@ -4,6 +4,8 @@ namespace App\Services\Account;
 
 use App\Models\Account;
 use App\Models\AuditLog;
+use App\Models\CustomerPayment;
+use App\Models\Expense;
 use App\Models\Transaction;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -20,6 +22,52 @@ class AccountService
             ];
             foreach ($defaults as $acct) {
                 Account::create($acct);
+            }
+        }
+
+        $this->reconcileBalances();
+    }
+
+    public function reconcileBalances(): void
+    {
+        $cashAccount = Account::where('account_type', 'cash')->first();
+        if (!$cashAccount) {
+            return;
+        }
+
+        $orphaned = Transaction::whereNull('account_id')
+            ->where('status', 'active')
+            ->count();
+
+        if ($orphaned > 0) {
+            Transaction::whereNull('account_id')
+                ->where('status', 'active')
+                ->update(['account_id' => $cashAccount->id]);
+
+            CustomerPayment::whereNull('account_id')
+                ->update(['account_id' => $cashAccount->id]);
+
+            Expense::whereNull('account_id')
+                ->where('status', 'active')
+                ->update(['account_id' => $cashAccount->id]);
+        }
+
+        $accounts = Account::where('is_active', true)->get();
+        foreach ($accounts as $account) {
+            $totalIn = Transaction::where('account_id', $account->id)
+                ->where('direction', 'in')
+                ->where('status', 'active')
+                ->sum('amount');
+
+            $totalOut = Transaction::where('account_id', $account->id)
+                ->where('direction', 'out')
+                ->where('status', 'active')
+                ->sum('amount');
+
+            $correctBalance = $account->opening_balance + $totalIn - $totalOut;
+
+            if ($account->current_balance !== $correctBalance) {
+                $account->update(['current_balance' => $correctBalance]);
             }
         }
     }
