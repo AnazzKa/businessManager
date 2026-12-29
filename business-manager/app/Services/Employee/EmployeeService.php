@@ -90,12 +90,11 @@ class EmployeeService
             ->where('status', 'paid')
             ->sum('net_amount');
 
-        $advanceOutstanding = $totalAdvances - $approvedExpenses - $cashReturned;
+        $advanceOutstanding = max(0, $totalAdvances - $approvedExpenses - $cashReturned);
 
-        // Calculate wages earned from attendance records + employee rate
         $wagesEarned = $this->calculateWagesFromAttendance($employee);
 
-        $salaryBalance = $wagesEarned - $totalSalaryPaid;
+        $salaryBalance = $wagesEarned - $totalSalaryPaid - $advanceOutstanding;
 
         // Attendance stats
         $presentDays = \App\Models\EmployeeAttendance::where('employee_id', $employee->id)

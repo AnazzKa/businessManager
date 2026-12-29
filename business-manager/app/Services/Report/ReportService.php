@@ -89,13 +89,14 @@ class ReportService
                 ->where('status', 'active')
                 ->whereIn('transaction_type', ['advance', 'receipt', 'cash_return'])
                 ->sum('amount');
-            $employeeAdvancesOutstanding += $given - $approved - $returned;
+            $advanceOutstanding = max(0, $given - $approved - $returned);
+            $employeeAdvancesOutstanding += $advanceOutstanding;
 
             $wagesEarned = $employeeService->calculateWagesFromAttendance($employee);
             $totalPaid = EmployeeSalaryRecord::where('employee_id', $employee->id)
                 ->where('status', 'paid')
                 ->sum('net_amount');
-            $balance = $wagesEarned - $totalPaid;
+            $balance = $wagesEarned - $totalPaid - $advanceOutstanding;
             if ($balance > 0) {
                 $salaryPayable += $balance;
             }
